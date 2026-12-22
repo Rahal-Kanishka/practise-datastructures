@@ -10,6 +10,7 @@ class Solution:
         print(f'map: {map}')
         # then match the each sub against each character in s for possible start of a substring
         count = 0
+        k = 0
         while(j < len(s)):
             char = s[j]
             while(index < len(sub)):
@@ -27,6 +28,7 @@ class Solution:
                     index += 1
                     break
                 else:
+                    j -= count # to reset the progress on S after failure
                     count = 0
                     index = 0 # reset count and the sub string starting point
                     break
